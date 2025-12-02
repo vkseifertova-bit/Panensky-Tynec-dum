@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historický dům v Panenském Týnci - Prodej</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lora:wght@400;500;600&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A961;
+            --dark: #1a1a1a;
+            --cream: #F5F1E8;
+            --brown: #5C4A3C;
+            --light-gold: #E8D7B8;
+            --shadow: rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            color: var(--dark);
+            background: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a2a1a 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0 L50 50 L100 0 L100 100 L0 100 Z" fill="rgba(201,169,97,0.05)"/></svg>');
+            background-size: 200px;
+            opacity: 0.3;
+            animation: pattern 20s linear infinite;
+        }
+
+        @keyframes pattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(200px, 200px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            padding: 40px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 12px 30px;
+            background: rgba(201, 169, 97, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            animation: slideUp 1s ease-out 0.2s backwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: 300;
+            animation: slideUp 1s ease-out 0.4s backwards;
+        }
+
+        .hero .location {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: slideUp 1s ease-out 0.6s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            animation: slideUp 1s ease-out 0.8s backwards;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: #d4b36a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 50px;
+            color: var(--gold);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .stat-number {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--brown);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Main Content */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--brown);
+            margin-bottom: 60px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--gold) 0%, #d4b36a 100%);
+            padding: 50px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            color: white;
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        .highlight-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: white;
+            padding: 100px 20px;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            background: var(--light-gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Price Section */
+        .price-section {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--brown) 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin: 40px 0;
+        }
+
+        .price-details {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 20px;
+            background: var(--cream);
+        }
+
+        .contact-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px var(--shadow);
+            text-align: center;
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        .contact-card a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-card a:hover {
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .price {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Exkluzivní nabídka</div>
+            <h1>Historický dům<br>v magickém místě</h1>
+            <p class="subtitle">249 m² / 810 m² pozemek</p>
+            <p class="location">📍 Panenský Týnec, Středočeský kraj</p>
+            <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
+                Unikátní příležitost získat historickou nemovitost ze 14. století v místě s výjimečnou energií. 
+                Ideální pro bydlení i podnikání v oblasti s výjimečnou energií a turistickým potenciálem.
+            </p>
+            <div class="cta-buttons">
+                <a href="tel:608663330" class="btn btn-primary">Zavolat teď</a>
+                <a href="#kontakt" class="btn btn-secondary">Zobrazit kontakt</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">249 m²</span>
+                <span class="stat-label">Celková plocha domu</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">810 m²</span>
+                <span class="stat-label">Pozemek včetně zahrady</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">1300</span>
+                <span class="stat-label">První zmínka na mapách</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">25 min</span>
+                <span class="stat-label">Na letiště Václava Havla</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section>
+        <h2 class="section-title">O nemovitosti</h2>
+        <p class="section-subtitle">Kde historie potkává moderní komfort</p>
+        
+        <div class="highlight-box">
+            <h3>Nejmagičtější místo Česka</h3>
+            <p>V roce 2014 získal nedostavěný gotický chrám Panny Marie v Panenském Týnci titul "Nejmagičtější místo Česka" 
+            s přes 22 tisíci hlasy veřejnosti. Podle psychotroniků se zde nachází silné energetické místo s léčivými účinky.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏰</div>
+                <h3>Historická hodnota</h3>
+                <p>Dům ze 14. století, součást původního panského dvora. Postaven na sloupech spojených klenbami, 
+                s pevnými základy a silnými zdmi z kombinace kamene a cihel.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Spirituální místo</h3>
+                <p>Pozitivní energetická zóna číslo 8 - nejsilnější uzdravující. Místo pomáhá tlumit deprese, 
+                přináší dobrou náladu a podporuje rekonvalescenci.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏡</div>
+                <h3>Bydlení i byznys</h3>
+                <p>Ideální pro Airbnb, wellness centrum, meditační prostor, kavárnu, svatební servis nebo kombinaci s bydlením.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌳</div>
+                <h3>Krásné okolí</h3>
+                <p>Klidné prostředí s výhledem do zeleně. Zahrada 810 m² s potenciálem pro relaxační zóny nebo venkovní akce.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚗</div>
+                <h3>Skvělá dostupnost</h3>
+                <p>25 minut na letiště Václava Havla, blízko Prahy. Ideální pro zahraniční i místní návštěvníky.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Investiční příležitost</h3>
+                <p>Turisticky atraktivní místo s velkým potenciálem růstu hodnoty. Možnost různých forem podnikání.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <h2 class="section-title">Interiér & Exteriér</h2>
+        <p class="section-subtitle">Pohled na dům a okolí</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">🏠</div>
+            <div class="gallery-item">🌺</div>
+            <div class="gallery-item">🏛️</div>
+            <div class="gallery-item">🌿</div>
+            <div class="gallery-item">🪟</div>
+            <div class="gallery-item">🌳</div>
+        </div>
+        <p style="text-align: center; margin-top: 40px; color: var(--brown);">
+            * Fotografie budou doplněny při osobní prohlídce
+        </p>
+    </section>
+
+    <!-- Price Section -->
+    <section class="price-section">
+        <h2 class="section-title">Cena nemovitosti</h2>
+        <div class="price">7 500 000 Kč</div>
+        <p class="price-details">
+            Cena zahrnuje dům 249 m² + pozemek 810 m²<br>
+            Možnost osobní prohlídky po domluvě
+        </p>
+        <a href="tel:608663330" class="btn btn-primary" style="margin-top: 20px;">Domluvit prohlídku</a>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="kontakt">
+        <h2 class="section-title">Kontakt</h2>
+        <p class="section-subtitle">Jsme tu pro vás</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <h3>Telefon</h3>
+                <a href="tel:608663330">608 663 330</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <h3>Email</h3>
+                <a href="mailto:info@panensky-tynec-dum.cz">info@panensky-tynec-dum.cz</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>Adresa</h3>
+                <p>Panenský Týnec<br>Středočeský kraj</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Prodej historického domu v Panenském Týnci. Všechna práva vyhrazena.</p>
+        <p style="margin-top: 10px; opacity: 0.7;">Vytvořeno s ❤️ pro zachování historie</p>
+    </footer>
+</body>
+</html>
